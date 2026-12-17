@@ -64,11 +64,21 @@ function header(title, action = '') {
 
 function homePage() {
   return `<header class="topbar home-topbar"><h1 class="topbar-title">Sistem Informasi Mahasiswa</h1><div class="home-account"><button class="icon-button" data-action="bell" aria-label="Notifikasi">${icon('bell', 18)}</button><span class="account-avatar">BA</span><span><strong>Bilqis Ayudia</strong><small>Mahasiswa Aktif</small></span></div></header><section class="page-content home-content">
-    <div class="welcome"><div class="avatar-dot"></div><div><small>Selamat pagi,</small><h2>Bilqis Ayudia</h2></div></div>
-    <div class="welcome-note"><div><strong>Semangat kuliah hari ini!</strong><p>Semua kebutuhan akademikmu,<br>kini dalam satu genggaman.</p></div><button class="icon-button" data-action="bell" aria-label="Notifikasi">${icon('bell', 19)}</button></div>
-    <div class="dashboard-stats"><article class="card dashboard-stat"><span>IPK Kumulatif</span><strong>3.44</strong><small>Indeks Prestasi Kumulatif</small></article><article class="card dashboard-stat"><span>SKS Lulus</span><strong>84 <small>SKS</small></strong><small>Total kredit kumulatif</small></article><article class="card dashboard-stat"><span>Poin Kegiatan</span><strong>110 <small>poin</small></strong><small>Syarat kelulusan terpenuhi</small></article></div>
-    <div class="section-head shortcut-heading"><h2>Akses Cepat</h2><span>Semua layanan akademik</span></div>
-    <div class="shortcut-grid">${shortcuts.map(([label, glyph, page]) => `<button class="shortcut" data-page="${page}"><span class="shortcut-icon">${icon(glyph, 19)}</span><span>${label}</span></button>`).join('')}</div>
+    <div class="home-greeting"><div><span class="home-eyebrow">PORTAL MAHASISWA</span><h2>Hai, Bilqis!</h2><p>Selamat datang kembali. Semua kebutuhan akademikmu ada di sini.</p></div><button class="home-notification" data-action="bell" aria-label="Notifikasi">${icon('bell', 20)}<span></span></button></div>
+    <article class="home-hero">
+      <div class="hero-orb hero-orb-one"></div><div class="hero-orb hero-orb-two"></div>
+      <div class="hero-copy"><span class="hero-chip">${icon('grade', 14)} Semester Gasal 2026/2027</span><h1>Bangun perjalanan<br>akademikmu hari ini.</h1><p>Jadwal, nilai, keuangan, dan kegiatan mahasiswa dalam satu tempat.</p><button class="hero-button" data-page="schedule">${icon('calendar', 16)} Lihat Jadwal</button></div>
+      <div class="hero-semester"><small>SEMESTER</small><strong>5</strong><span>Aktif</span></div>
+      <div class="hero-next"><span class="hero-next-icon">${icon('calendar', 18)}</span><div><small>KULIAH BERIKUTNYA</small><strong>Desain UI/UX</strong><span>Selasa · 13:00 · K.205</span></div><button data-page="schedule" aria-label="Lihat jadwal">${icon('plus', 17)}</button></div>
+    </article>
+    <div class="home-stats">
+      <article class="home-stat"><span class="home-stat-icon blue">${icon('chart', 19)}</span><div><small>IPK Kumulatif</small><strong>3.44</strong><span class="stat-trend">Naik 0.12</span></div></article>
+      <article class="home-stat"><span class="home-stat-icon green">${icon('grade', 19)}</span><div><small>SKS Lulus</small><strong>84 <em>SKS</em></strong><span>Target 144 SKS</span></div></article>
+      <article class="home-stat"><span class="home-stat-icon purple">${icon('award', 19)}</span><div><small>Poin Kegiatan</small><strong>110 <em>poin</em></strong><span>Syarat terpenuhi</span></div></article>
+    </div>
+    <div class="section-head home-section-head"><div><span class="home-eyebrow">LAYANAN UTAMA</span><h2>Jelajahi Portal</h2></div><span>Semua dalam satu genggaman</span></div>
+    <div class="shortcut-grid home-shortcuts">${shortcuts.map(([label, glyph, page], index) => `<button class="shortcut shortcut-${index + 1}" data-page="${page}"><span class="shortcut-icon">${icon(glyph, 20)}</span><span>${label}</span><small>${['Pantau prestasi', 'Poin kegiatan', 'Riwayat pembayaran', 'Agenda mingguan', 'Kegiatan mahasiswa', 'Rencana studi', 'Agenda dosen', 'Biodata mahasiswa'][index]}</small>${icon('plus', 15)}</button>`).join('')}</div>
+    <article class="home-focus-card"><span class="focus-icon">${icon('calendar', 21)}</span><div><small>AGENDA HARI INI</small><strong>Jadwal kuliahmu sudah siap</strong><p>3 mata kuliah tersimpan untuk minggu ini.</p></div><button data-page="schedule">Buka Jadwal</button></article>
   </section>`;
 }
 
